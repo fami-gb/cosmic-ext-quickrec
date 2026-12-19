@@ -4,8 +4,11 @@ use std::os::fd::AsRawFd;
 use tokio::sync::oneshot;
 
 /// Ask the portal for a screen or window, record it with gst-launch until `stop` fires,
-/// and return the saved file's path.
-pub async fn record(mut stop: oneshot::Receiver<()>) -> Result<String, String> {
+/// and return the saved file's path. `started` fires once gst-launch is running.
+pub async fn record(
+    mut stop: oneshot::Receiver<()>,
+    started: oneshot::Sender<()>,
+) -> Result<String, String> {
     let s = |e: ashpd::Error| e.to_string();
     let proxy = Screencast::new().await.map_err(s)?;
     let session = proxy.create_session().await.map_err(s)?;
@@ -53,6 +56,7 @@ pub async fn record(mut stop: oneshot::Receiver<()>) -> Result<String, String> {
         });
     }
     let mut child = cmd.spawn().map_err(|e| format!("gst-launch-1.0: {e}"))?;
+    let _ = started.send(());
 
     tokio::select! {
         _ = &mut stop => {
