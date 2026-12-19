@@ -94,7 +94,7 @@ impl cosmic::Application for App {
             // Horizontal panel: red dot plus elapsed time, e.g. "1:05".
             Some(started) if applet.is_horizontal() => {
                 let secs = started.elapsed().as_secs();
-                let size = applet.suggested_size(false).0 as f32;
+                let size = applet.suggested_size(true).0 as f32;
                 let (h, v) = applet.suggested_padding(true);
                 let content = row![
                     icon(icon::from_svg_bytes(RECORDING_ICON).symbolic(false))
@@ -112,7 +112,9 @@ impl cosmic::Application for App {
                 .icon_button_from_handle(icon::from_svg_bytes(RECORDING_ICON).symbolic(false)),
             _ => applet.icon_button("media-record-symbolic"),
         };
-        button.on_press(Message::Toggle).into()
+        applet
+            .autosize_window(button.on_press(Message::Toggle))
+            .into()
     }
 
     fn subscription(&self) -> Subscription<Message> {
