@@ -1,9 +1,9 @@
 [Desktop Entry]
-Name=Screen Recorder
-Name[ja]=画面録画
+Name=QuickRec
+Name[ja]=QuickRec 画面録画
 Comment=Record the screen or a window in one click
 Type=Application
-Exec=cosmic-rec
+Exec=cosmic-ext-quickrec
 Terminal=false
 Categories=COSMIC;AudioVideo;
 Keywords=COSMIC;Applet;Record;Screencast;

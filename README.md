@@ -1,4 +1,4 @@
-# cosmic-rec
+# cosmic-ext-quickrec (QuickRec)
 
 COSMIC デスクトップ用の、ワンクリックで画面録画を開始・停止するパネルアプレット。
 
@@ -17,8 +17,12 @@ xdg-desktop-portal の ScreenCast + PipeWire で映像を受け取り、`gst-lau
 
 ```sh
 cargo build --release
-install -Dm755 target/release/cosmic-rec ~/.local/bin/cosmic-rec
-install -Dm644 res/io.github.fami_gb.CosmicRec.desktop ~/.local/share/applications/io.github.fami_gb.CosmicRec.desktop
+install -Dm755 target/release/cosmic-ext-quickrec ~/.local/bin/cosmic-ext-quickrec
+install -Dm644 res/io.github.fami_gb.CosmicExtQuickRec.desktop ~/.local/share/applications/io.github.fami_gb.CosmicExtQuickRec.desktop
 ```
 
-その後、COSMIC の設定 → デスクトップ → パネル → アプレットから「画面録画」を追加する。
+その後、COSMIC の設定 → デスクトップ → パネル → アプレットから「QuickRec」を追加する。
+
+## ライセンス
+
+GPL-3.0-only。全文は [LICENSE](LICENSE) を参照。

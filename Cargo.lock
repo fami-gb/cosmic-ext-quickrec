@@ -949,6 +949,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "cosmic-ext-quickrec"
+version = "0.1.0"
+dependencies = [
+ "ashpd 0.12.3",
+ "chrono",
+ "libc",
+ "libcosmic",
+ "tokio",
+]
+
+[[package]]
 name = "cosmic-freedesktop-icons"
 version = "0.4.0"
 source = "git+https://github.com/pop-os/freedesktop-icons#ab4c57b8e416c6af9297cb04d101889896fd9a92"
@@ -1008,17 +1019,6 @@ dependencies = [
  "wayland-protocols-wlr",
  "wayland-scanner",
  "wayland-server",
-]
-
-[[package]]
-name = "cosmic-rec"
-version = "0.1.0"
-dependencies = [
- "ashpd 0.12.3",
- "chrono",
- "libc",
- "libcosmic",
- "tokio",
 ]
 
 [[package]]

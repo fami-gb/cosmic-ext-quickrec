@@ -29,7 +29,7 @@ impl cosmic::Application for App {
     type Executor = cosmic::executor::Default;
     type Flags = ();
     type Message = Message;
-    const APP_ID: &'static str = "io.github.fami_gb.CosmicRec";
+    const APP_ID: &'static str = "io.github.fami_gb.CosmicExtQuickRec";
 
     fn core(&self) -> &Core {
         &self.core
@@ -80,8 +80,8 @@ impl cosmic::Application for App {
                 self.stop = None;
                 self.started = None;
                 match result {
-                    Ok(path) => eprintln!("cosmic-rec: saved {path}"),
-                    Err(err) => eprintln!("cosmic-rec: {err}"),
+                    Ok(path) => eprintln!("quickrec: saved {path}"),
+                    Err(err) => eprintln!("quickrec: {err}"),
                 }
             }
         }
