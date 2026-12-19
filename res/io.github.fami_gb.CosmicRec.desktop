@@ -1,0 +1,15 @@
+[Desktop Entry]
+Name=Screen Recorder
+Name[ja]=画面録画
+Comment=Record the screen or a window in one click
+Type=Application
+Exec=cosmic-rec
+Terminal=false
+Categories=COSMIC;AudioVideo;
+Keywords=COSMIC;Applet;Record;Screencast;
+Icon=media-record-symbolic
+StartupNotify=true
+NoDisplay=true
+X-CosmicApplet=true
+X-CosmicHoverPopup=Auto
+X-OverflowPriority=10

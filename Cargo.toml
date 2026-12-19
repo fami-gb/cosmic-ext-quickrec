@@ -1,0 +1,15 @@
+[package]
+name = "cosmic-rec"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+ashpd = { version = "0.12", default-features = false, features = ["tokio"] }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+libc = "0.2"
+tokio = { version = "1", features = ["macros", "process", "sync"] }
+
+[dependencies.libcosmic]
+git = "https://github.com/pop-os/libcosmic"
+default-features = false
+features = ["applet", "dbus-config"]
