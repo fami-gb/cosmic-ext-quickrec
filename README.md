@@ -4,13 +4,13 @@ COSMIC デスクトップ用の、ワンクリックで画面録画を開始・�
 
 - パネルのボタンを押すと、ポータルの画面でモニターかウィンドウを選んで録画が始まる
 - 録画中はボタンが赤い丸になり、もう一度押すと停止する
-- 動画は `~/Videos/Screencast_<日時>.mp4` に保存する(H.264 / openh264)
+- 動画は `~/Videos/Screencast_<日時>.mp4` に保存する(映像 H.264 + PC の音 AAC)
 
 xdg-desktop-portal の ScreenCast + PipeWire で映像を受け取り、`gst-launch-1.0` で書き出す。
 
 ## 必要なもの
 
-- `gstreamer1.0-pipewire`、`gstreamer1.0-plugins-good`、`gstreamer1.0-plugins-bad`(openh264enc)
+- `gstreamer1.0-pipewire`、`gstreamer1.0-plugins-good`(pulsesrc)、`gstreamer1.0-plugins-bad`(openh264enc、voaacenc)
 - `xdg-desktop-portal-cosmic`
 
 ## ビルドとインストール
